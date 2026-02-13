@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Billing & Stock App</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Barcode Scanner Library -->
+    <script src="https://unpkg.com/html5-qrcode"></script>
+
+    <!-- PDF Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</head>
+<body>
+
+<h1>Billing & Stock Management</h1>
+
+<div class="container">
+
+    <!-- ================= DASHBOARD SECTION ================= -->
+    <h2>Dashboard</h2>
+
+    <div class="dashboard">
+        <div class="card">
+            <h3>Total Sales</h3>
+            <p id="totalSales">₹0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Profit</h3>
+            <p id="dashboardProfit">₹0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Products</h3>
+            <p id="totalProducts">0</p>
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- ================= ADD PRODUCT SECTION ================= -->
+    <h2>Add Product</h2>
+    <input type="text" id="productName" placeholder="Product Name">
+    <input type="text" id="barcode" placeholder="Barcode">
+    <input type="number" id="costPrice" placeholder="Cost Price">
+    <input type="number" id="sellPrice" placeholder="Selling Price">
+    <input type="number" id="stock" placeholder="Stock Quantity">
+    <input type="number" id="tax" placeholder="Tax %">
+    <button onclick="addProduct()">Add Product</button>
+
+    <hr>
+
+    <!-- ================= PRODUCT LIST TABLE ================= -->
+    <h2>Product List</h2>
+    <table border="1" width="100%" id="productTable">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Barcode</th>
+                <th>Cost Price</th>
+                <th>Selling Price</th>
+                <th>Stock</th>
+                <th>Tax %</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <hr>
+
+    <!-- ================= BILLING SECTION ================= -->
+    <h2>Billing Section</h2>
+    <input type="text" id="scanBarcode" placeholder="Scan / Enter Barcode">
+    <input type="number" id="quantity" placeholder="Quantity">
+    <button onclick="generateBill()">Generate Bill</button>
+    <button onclick="downloadPDF()">Download Bill PDF</button>
+
+
+    <div id="reader" style="width:300px; margin-top:10px;"></div>
+    <button onclick="startScanner()">Start Scanner</button>
+
+    <h3 id="billOutput"></h3>
+    <button onclick="downloadPDF()">Download Bill PDF</button>
+
+    <hr>
+
+    <!-- ================= MONTHLY PROFIT SECTION ================= -->
+    <h2>Monthly Profit</h2>
+    <button onclick="calculateProfit()">Calculate Profit</button>
+    <h3 id="profitOutput"></h3>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
